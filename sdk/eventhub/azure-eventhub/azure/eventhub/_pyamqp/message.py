@@ -5,6 +5,7 @@
 # --------------------------------------------------------------------------
 
 # TODO: fix mypy errors for _code/_definition/__defaults__ (issue #26500)
+from dataclasses import dataclass
 from typing import NamedTuple, Optional, Union, TYPE_CHECKING, Dict, Any, List, Iterable
 from typing_extensions import TypedDict
 
@@ -184,8 +185,8 @@ if _CAN_ADD_DOCSTRING:
     """
 
 
-# TODO: should be a class, namedtuple or dataclass, immutability vs performance, need to collect performance data
-class Message(NamedTuple):
+@dataclass
+class Message:
     header: Optional[Header] = None
     delivery_annotations: Optional[Dict[Union[str, bytes], Any]] = None
     message_annotations: Optional[Dict[Union[str, bytes], Any]] = None
@@ -273,6 +274,7 @@ if _CAN_ADD_DOCSTRING:
     """
 
 
+@dataclass
 class BatchMessage(Message):
     _code = 0x80013700
 

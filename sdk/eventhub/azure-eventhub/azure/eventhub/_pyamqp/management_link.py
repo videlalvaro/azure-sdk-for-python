@@ -230,11 +230,10 @@ class ManagementLink(object):  # pylint:disable=too-many-instance-attributes
         if locales:
             message.application_properties["locales"] = locales
         try:
-            # TODO: namedtuple is immutable, which may push us to re-think about the namedtuple approach for Message
             new_properties = message.properties._replace(message_id=uuid4())
         except AttributeError:
             new_properties = Properties(message_id=uuid4())
-        message = message._replace(properties=new_properties)
+        message.properties = new_properties
         expire_time = (time.time() + timeout) if timeout else None
         message_delivery = _MessageDelivery(message, MessageDeliveryState.WaitingToBeSent, expire_time)
 
